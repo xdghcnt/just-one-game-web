@@ -854,7 +854,7 @@ input#command-input {
     padding: 5px;
 }
 
-.card.closed-word .bl-corner, .card.closed-word .br-corner {
+.card.closed-word .bl-corner, .card.closed-word .br-corner, .card.closed-word .tr-corner {
     margin: 8px;
 }
 
