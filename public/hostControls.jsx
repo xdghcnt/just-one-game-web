@@ -57,14 +57,7 @@ class HostControls extends React.Component {
     }
 
     handleClickOpenCustom() {
-        this.props.socket.emit("words-pack-list");
-        this.app.setState(Object.assign({}, this.app.state, {
-            customModalActive: true,
-            wordCustomCount: 0
-        }), () => {
-            if (!name && document.getElementById("custom-word-area"))
-                document.getElementById("custom-word-area").focus();
-        });
+        this.props.app.setState({customModalActive: true});
     }
 
     handleUnsetCustom() {
@@ -80,7 +73,7 @@ class HostControls extends React.Component {
             inProcess = data.phase !== 0 && !data.paused;
         return (
             <div className="host-controls" onTouchStart={(e) => e.target.focus()}>
-                <WordPackSelector data={data} app={this.props.app} available={true}/>
+                <WordPackSelector data={data} app={this.props.app} available={isHost}/>
                 {data.timed ? (<div className="host-controls-menu">
                     <div className="little-controls">
                         <div className="game-settings">
@@ -149,9 +142,11 @@ class HostControls extends React.Component {
                     </div>
                     {isHost || data.packName ? <div className="little-controls custom-pack-button">
                         {!data.packName ? <div className="settings-button" onClick={() => this.handleClickOpenCustom()}>
-                            Выбрать пользовательский пак
+                            Тематический
                         </div> : ""}
-                        {data.packName ? <div className="custom-pack-name">
+                        {data.packName ? <div className={cs("custom-pack-name", {"settings-button": isHost})}
+                                                title={isHost ? "Сменить пак" : ""}
+                                                onClick={() => isHost && this.handleClickOpenCustom()}>
                             <i className="material-icons">library_books</i>
                             {data.packName}
                         </div> : ""}
