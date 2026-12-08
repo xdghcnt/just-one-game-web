@@ -273,6 +273,7 @@ function init(wsServer, path) {
                             room.scoreChanges = {};
                             room.word = state.closedWord = room.guessedWord = room.wordId = null;
                             state.closedWord = dealWord();
+                            this.reportPackPlayers([...room.players]);
                             startTimer();
                             update();
                             updatePlayerState();
