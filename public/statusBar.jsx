@@ -129,7 +129,7 @@ class ClosedWord extends React.Component {
                     ? <div>{window.hyphenate(text ? text : `(${t("empty")})`)}</div>
                     : <div className="card-logo"/>}
                 {text != null && wordId ? <div className="tr-corner">
-                    <WordPageLink data={data} wordId={wordId} section="alias"/>
+                    <WordPageLink data={data} wordId={wordId} section="alias" mode={true}/>
                 </div> : ""}
                 {this.props.children}
             </div>

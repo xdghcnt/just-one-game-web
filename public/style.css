@@ -964,3 +964,10 @@ input#command-input {
 .text-color, a {
     color: #cccaca;
 }
+
+/* ссылка на страницу слова — цветом текста карточки, а не ссылок тёмной темы */
+.card .word-page-link {
+    color: inherit;
+    /* вровень с меткой игрока в нижнем углу: 8px угла + 5px */
+    padding: 5px;
+}
