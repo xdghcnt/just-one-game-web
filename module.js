@@ -113,13 +113,13 @@ function init(wsServer, path) {
                                 send(playerId, "player-state", {
                                     closedHints: state.closedHints,
                                     closedWord: state.closedWord,
-                                    closedWordId: state.closedWordId
+                                    closedWordId: state.closedWordId, closedWordFallback: state.closedWordFallback
                                 });
                             else
                                 send(playerId, "player-state", {
                                     closedHints: { [playerId]: state.closedHints[playerId] },
                                     closedWord: state.closedWord,
-                                    closedWordId: state.closedWordId
+                                    closedWordId: state.closedWordId, closedWordFallback: state.closedWordFallback
                                 });
                         } else {
                             send(playerId, "player-state", { closedHints: null, closedWord: null });
@@ -232,6 +232,7 @@ function init(wsServer, path) {
                     });
                     room.word = state.closedWord;
                     room.wordId = state.closedWordId;
+                    room.wordFallback = state.closedWordFallback;
                     room.hints = state.closedHints;
                     room.readyPlayers.clear();
                     room.playerAcceptVotes.clear();
@@ -271,6 +272,7 @@ function init(wsServer, path) {
                             room.playerHints.clear();
                             room.scoreChanges = {};
                             room.word = state.closedWord = room.guessedWord = room.wordId = null;
+                            room.wordFallback = false;
                             state.closedWord = dealWord();
                             this.reportPackPlayers([...room.players]);
                             startTimer();
@@ -288,6 +290,8 @@ function init(wsServer, path) {
                 dealWord = () => {
                     const word = this.wordHand && this.wordHand.draw();
                     state.closedWordId = word ? word.id : null;
+                    /* words-manager не ответил — слово из вшитого списка */
+                    state.closedWordFallback = !word && !!this.wordHand && this.wordHand.live;
                     if (word)
                         return word.text;
                     if (state.words.length === 0)
